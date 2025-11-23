@@ -66,13 +66,13 @@ def _print_row(*cols: Sequence[str]) -> None:
 
 def _describe_attachment(att: Optional[Attachment]) -> str:
     if att is None:
-        return "∅"
+        return "None"
     return f"Attachment (id={att['id']})"
 
 
 def _describe_transaction(tx: Optional[Transaction]) -> str:
     if tx is None:
-        return "∅"
+        return "None"
     return f"Transaction (id={tx['id']})"
 
 
@@ -103,7 +103,7 @@ def entry():
             _describe_transaction(transaction),
             _describe_attachment(expected_attachment),
             _describe_attachment(actual_attachment),
-            "✅" if _compare_items(expected_attachment, actual_attachment) else "❌",
+            "[PASS]" if _compare_items(expected_attachment, actual_attachment) else "[FAIL]",
         )
 
     print("\nFind transactions:\n")
@@ -117,7 +117,7 @@ def entry():
             _describe_attachment(attachment),
             _describe_transaction(expected_transaction),
             _describe_transaction(actual_transaction),
-            "✅" if _compare_items(expected_transaction, actual_transaction) else "❌",
+            "[PASS]" if _compare_items(expected_transaction, actual_transaction) else "[FAIL]",
         )
 
     print()
